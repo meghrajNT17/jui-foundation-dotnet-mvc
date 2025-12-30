@@ -1,0 +1,50 @@
+@model JuiFoundation.Models.Donation
+@{
+    ViewData["Title"] = "Payment Success";
+    ViewData["BodyClass"] = "donation-page";
+}
+
+<div class="card success-card">
+    <div style="text-align: center;">
+        <div style="font-size: 4rem; margin-bottom: 20px;">✅</div>
+        <h2 style="margin-bottom: 20px;">Payment Successful!</h2>
+        <p style="font-size: 1.2rem; margin-bottom: 30px;">Thank you for your generous donation to JUI Foundation</p>
+    </div>
+    
+    <div class="transaction-details">
+        <h3 style="margin-bottom: 20px; text-align: center;">📋 Transaction Details</h3>
+        <div style="display: grid; gap: 15px;">
+            <div style="display: flex; justify-content: space-between;">
+                <span><strong>🆔 Transaction ID:</strong></span>
+                <span>@Model.TransactionId</span>
+            </div>
+            <div style="display: flex; justify-content: space-between;">
+                <span><strong>💰 Amount:</strong></span>
+                <span>₹@Model.Amount</span>
+            </div>
+            <div style="display: flex; justify-content: space-between;">
+                <span><strong>👤 Donor:</strong></span>
+                <span>@Model.Name</span>
+            </div>
+            <div style="display: flex; justify-content: space-between;">
+                <span><strong>📧 Email:</strong></span>
+                <span>@Model.Email</span>
+            </div>
+            <div style="display: flex; justify-content: space-between;">
+                <span><strong>📅 Date:</strong></span>
+                <span>@Model.DonationDate.ToString("dd MMM yyyy, HH:mm")</span>
+            </div>
+            <div style="display: flex; justify-content: space-between;">
+                <span><strong>✅ Status:</strong></span>
+                <span>@Model.Status</span>
+            </div>
+        </div>
+    </div>
+    
+    <div style="text-align: center; margin-top: 30px;">
+        <p style="margin-bottom: 20px;">Your contribution will help cancer patients receive the care they need.</p>
+        <a href="/" class="btn-primary" style="background: rgba(255,255,255,0.2); color: white;">
+            🏠 Back to Home
+        </a>
+    </div>
+</div>

@@ -1,0 +1,61 @@
+@model JuiFoundation.Models.Contact
+@{
+    ViewData["Title"] = "Contact Us";
+    ViewData["BodyClass"] = "contact-page";
+}
+
+<div class="card">
+    <h1 style="text-align: center; color: #333; margin-bottom: 30px;">📞 Contact Us</h1>
+    
+    @if (ViewBag.Message != null)
+    {
+        <div style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); color: white; padding: 15px; border-radius: 10px; margin-bottom: 25px; text-align: center;">
+            ✅ @ViewBag.Message
+        </div>
+    }
+    
+    <div style="margin-bottom: 30px; text-align: center; color: #666;">
+        <p>We'd love to hear from you. Send us a message and we'll respond as soon as possible.</p>
+    </div>
+    
+    <form asp-controller="Contact" asp-action="Submit" method="post">
+        <div class="form-group">
+            <label for="Name">👤 Your Name</label>
+            <input asp-for="Name" type="text" class="form-control" placeholder="Enter your full name" required />
+        </div>
+        
+        <div class="form-group">
+            <label for="Email">📧 Email Address</label>
+            <input asp-for="Email" type="email" class="form-control" placeholder="Enter your email address" required />
+        </div>
+        
+        <div class="form-group">
+            <label for="Message">💬 Your Message</label>
+            <textarea asp-for="Message" class="form-control" rows="6" placeholder="Tell us how we can help you..." required style="resize: vertical; min-height: 120px;"></textarea>
+        </div>
+        
+        <div style="text-align: center; margin-top: 30px;">
+            <button type="submit" class="btn-primary" style="font-size: 18px; padding: 15px 40px;">
+                📤 Send Message
+            </button>
+        </div>
+    </form>
+    
+    <div style="margin-top: 40px; padding-top: 30px; border-top: 1px solid #eee; text-align: center;">
+        <h3 style="color: #333; margin-bottom: 20px;">🏢 Get in Touch</h3>
+        <div style="display: flex; justify-content: space-around; flex-wrap: wrap; gap: 20px;">
+            <div>
+                <strong>📧 Email</strong><br>
+                <span style="color: #666;">info@juifoundation.org</span>
+            </div>
+            <div>
+                <strong>📱 Phone</strong><br>
+                <span style="color: #666;">+91 98765 43210</span>
+            </div>
+            <div>
+                <strong>📍 Address</strong><br>
+                <span style="color: #666;">Mumbai, Maharashtra</span>
+            </div>
+        </div>
+    </div>
+</div>
